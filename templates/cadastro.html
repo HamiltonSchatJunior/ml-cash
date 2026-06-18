@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#3483fa">
+</head>
+<body>
+
+<div class="container">
+
+<div class="logo">
+ML Cashback
+</div>
+
+<h1>Cadastro</h1>
+
+{% with messages = get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+<div class="alert">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<form method="POST">
+
+<label>Nome</label>
+<input type="text" name="nome" required>
+
+<label>E-mail</label>
+<input type="email" name="email" required>
+
+<label>Senha</label>
+<input type="password" name="senha" required>
+
+<button type="submit">
+Cadastrar
+</button>
+
+</form>
+
+<a class="link" href="/login">
+Já tenho conta
+</a>
+
+</div>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/static/service-worker.js");
+}
+</script>
+</body>
+</html>

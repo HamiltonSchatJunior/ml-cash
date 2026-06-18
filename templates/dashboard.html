@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#3483fa">
+</head>
+<body>
+
+<div class="container">
+
+<h1>Olá, {{ usuario.nome }}</h1>
+
+<div class="card">
+<h3>Seus Cliques</h3>
+<p>{{ total_cliques }}</p>
+</div>
+
+<a href="/abrir-mercadolivre">
+<button>
+🛒 Abrir Mercado Livre
+</button>
+</a>
+
+<br><br>
+
+{% if usuario.is_admin %}
+<a class="admin-btn" href="/admin">
+Painel Admin
+</a>
+{% endif %}
+
+<br><br>
+
+<a class="link" href="/logout">
+Sair
+</a>
+
+</div>
+<script>
+if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/static/service-worker.js");
+}
+</script>
+<button id="installBtn" style="display:none;margin-top:15px;">
+📲 Instalar Aplicativo
+</button>
+
+<script>
+let deferredPrompt;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+
+    e.preventDefault();
+
+    deferredPrompt = e;
+
+    document.getElementById('installBtn').style.display = 'block';
+
+});
+
+document.getElementById('installBtn').addEventListener('click', async () => {
+
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+
+    await deferredPrompt.userChoice;
+
+    deferredPrompt = null;
+
+    document.getElementById('installBtn').style.display = 'none';
+
+});
+</script>
+</body>
+</html>

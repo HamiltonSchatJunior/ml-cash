@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "ML Cashback",
+  "short_name": "ML Cashback",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#3483fa",
+  "theme_color": "#3483fa",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/static/icons/icon-192.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/static/icons/icon-512.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    }
+  ]
+}
